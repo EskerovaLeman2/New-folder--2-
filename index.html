@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BDRNK | Rəsmi Tədris Portalı</title>
+    <style>
+        :root { --blue: #002d5a; --accent: #00a8ff; --bg: #f0f4f8; --white: #ffffff; --green: #27ae60; --red: #c0392b; --text: #2d3436; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background: var(--bg); color: var(--text); scroll-behavior: smooth; }
+        
+        /* Naviqasiya */
+        nav { background: var(--blue); color: white; padding: 0 5%; display: none; justify-content: space-between; align-items: center; height: 75px; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .nav-links { display: flex; gap: 10px; }
+        .nav-links a { color: white; text-decoration: none; padding: 10px 15px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.3s; }
+        .nav-links a:hover { background: var(--accent); }
+
+        /* Səhifə strukturu */
+        .page { display: none; padding: 40px 5%; animation: fadeIn 0.6s ease-in-out; max-width: 1200px; margin: 0 auto; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Kartlar və Grid */
+        .card { background: var(--white); padding: 30px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 25px; border-top: 6px solid var(--blue); position: relative; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+
+        /* İxtisas Kartları */
+        .major-card { background: white; padding: 25px; border-radius: 12px; text-align: center; border: 1px solid #e1e8ed; cursor: pointer; transition: 0.3s; }
+        .major-card:hover { transform: scale(1.03); border-color: var(--accent); box-shadow: 0 15px 35px rgba(0,168,255,0.1); }
+
+        /* Modal (Məlumat Pəncərəsi) */
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,45,90,0.8); z-index: 2000; align-items: center; justify-content: center; backdrop-filter: blur(5px); }
+        .modal-content { background: white; width: 90%; max-width: 550px; padding: 40px; border-radius: 20px; position: relative; animation: pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes pop { from { transform: scale(0.8); } to { transform: scale(1); } }
+        .close-btn { position: absolute; top: 20px; right: 20px; cursor: pointer; font-size: 28px; color: #999; }
+
+        /* Cədvəl */
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; border-radius: 10px; overflow: hidden; }
+        th, td { border: 1px solid #f1f1f1; padding: 15px; text-align: center; }
+        th { background: #f8f9fa; color: var(--blue); }
+
+        /* Footer */
+        footer { background: #fff; padding: 30px; text-align: center; border-top: 1px solid #ddd; margin-top: 60px; }
+
+        /* Login Ekranı */
+        #login-screen { position: fixed; inset: 0; background: linear-gradient(135deg, #002d5a, #0056b3); z-index: 5000; display: flex; align-items: center; justify-content: center; }
+        .login-box { background: white; width: 400px; padding: 50px; border-radius: 25px; text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.4); }
+        .login-box input { width: 100%; padding: 15px; margin: 12px 0; border: 2px solid #eee; border-radius: 10px; outline: none; transition: 0.3s; box-sizing: border-box;}
+        .login-box input:focus { border-color: var(--accent); }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <div class="login-box">
+            <h1 style="color: var(--blue); margin-bottom: 5px;">BDRNK PORTAL</h1>
+            <p style="color: #888; margin-bottom: 30px;">Tələbə Giriş Sistemi</p>
+            <input type="text" id="l-fin" placeholder="FİN Kod (12345)">
+            <input type="password" id="l-pass" placeholder="Şifrə (12345)">
+            <button onclick="app.login()" style="width:100%; padding:16px; background:var(--blue); color:white; border:none; border-radius:10px; cursor:pointer; font-weight:bold; font-size:16px; margin-top:10px;">GİRİŞ ET</button>
+        </div>
+    </div>
+
+    <nav id="navbar">
+        <div style="font-weight: 900; font-size: 24px;">BDRNK<span style="color:var(--accent)">.EDU</span></div>
+        <div class="nav-links">
+            <a onclick="app.go('home')">ANA SƏHİFƏ</a>
+            <a onclick="app.go('majors')">İXTİSASLAR</a>
+            <a onclick="app.go('lib')">KİTABXANA</a>
+            <a onclick="app.go('stip')">TƏQAÜD</a>
+            <a onclick="app.go('control')">DAVAMİYYƏT</a>
+            <a onclick="app.go('profile')">KABİNET</a>
+            <a onclick="location.reload()" style="background:var(--red); padding: 10px 20px;">ÇIXIŞ</a>
+        </div>
+    </nav>
+
+    <div id="home" class="page active">
+        <div class="card" style="background: linear-gradient(to right, #002d5a, #004a94); color: white; border: none;">
+            <h2>Xoş gəlmisiniz, Leman Abbasova! 👋</h2>
+            <p>Bu gün 19 Fevral 2026. Növbəti dərsiniz: <b>Kompüter Şəbəkələri (14:00)</b></p>
+        </div>
+        
+        <div class="grid">
+            <div class="card">
+                <h3>📢 Son Xəbərlər</h3>
+                <p>• <b>20.02.2026:</b> Kollec daxili voleybol turniri qeydiyyatı.</p>
+                <p>• <b>15.02.2026:</b> Yaz semestri dərslikləri kitabxanaya əlavə edildi.</p>
+            </div>
+            <div class="card" style="border-top-color: var(--green);">
+                <h3>📊 Akademik Durum</h3>
+                <p>Ümumi GPA: <b>95.0</b></p>
+                <p>Kəsr sayı: <b>0 (Əla)</b></p>
+                <div style="width:100%; height:8px; background:#eee; border-radius:4px; margin-top:10px;">
+                    <div style="width:95%; height:100%; background:var(--green); border-radius:4px;"></div>
+                </div>
+            </div>
+            <div class="card" style="border-top-color: var(--red);">
+                <h3>⏳ İmtahana Qalan Vaxt</h3>
+                <h2 style="color: var(--red);">12 Gün : 04 Saat</h2>
+                <p>Fənn: Proqramlaşdırma Əsasları</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="majors" class="page">
+        <h2 style="text-align:center; margin-bottom:30px;">Tədris Olunan Peşə İxtisasları</h2>
+        <div class="grid" id="major-grid"></div>
+    </div>
+
+    <div id="lib" class="page">
+        <div class="card">
+            <h2>📚 Genişləndirilmiş PDF Bazası</h2>
+            <div id="pdf-list"></div>
+        </div>
+    </div>
+
+    <div id="stip" class="page">
+        <div class="card">
+            <h2>💰 Təqaüd Hesabatı (2026)</h2>
+            <div style="background:#e8f4fd; padding:25px; border-radius:15px; border-left: 8px solid var(--accent);">
+                <h4>Sizin Cari Balınız: <span style="color:var(--blue)">95.0</span></h4>
+                <h3 id="stip-msg" style="margin: 10px 0;">Yoxlanılır...</h3>
+                <p>Gözlənilən ödəniş tarixi: <b>25 Fevral 2026</b></p>
+            </div>
+            <table style="margin-top:25px;">
+                <tr><th>Kateqoriya</th><th>Bal Aralığı</th><th>Məbləğ</th></tr>
+                <tr><td>Əlaçı</td><td>91 - 100</td><td>170 AZN</td></tr>
+                <tr><td>Zərbəçi</td><td>71 - 90</td><td>145 AZN</td></tr>
+                <tr><td>Adi</td><td>51 - 70</td><td>100 AZN</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div id="control" class="page">
+        <div class="card">
+            <h2>🗓️ Həftəlik Dərs Cədvəli</h2>
+            <table>
+                <tr><th>Saat</th><th>B.Ertəsi</th><th>Ç.Axşamı</th><th>Çərşənbə</th><th>C.Axşamı</th><th>Cümə</th></tr>
+                <tr><td>08:30</td><td>Riyaziyyat</td><td>İngilis dili</td><td>Şəbəkə</td><td>-</td><td>Tarix</td></tr>
+                <tr><td>10:10</td><td>Fizika</td><td>İdman</td><td>Python</td><td>Lab</td><td>Rabitə</td></tr>
+            </table>
+        </div>
+        <div class="card">
+            <h2>🕵️ Davamiyyət Jurnalı</h2>
+            <p><span style="color:var(--green)">● İştirak</span> | <span style="color:var(--red)">● Qayıb</span></p>
+            <table>
+                <tr><th>Həftə</th><th>I Dərs</th><th>II Dərs</th><th>III Dərs</th><th>Cəmi Qayıb</th></tr>
+                <tr><td>1-ci Həftə</td><td>●</td><td>●</td><td><span style="color:var(--red)">●</span></td><td>1 saat</td></tr>
+                <tr><td>2-ci Həftə</td><td>●</td><td>●</td><td>●</td><td>0 saat</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div id="profile" class="page">
+        <div class="card" style="display:flex; align-items:center; gap:40px; padding:50px;">
+            <div id="av" style="width:150px; height:150px; background:var(--blue); color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:55px; border:8px solid #f0f4f8; box-shadow: 0 10px 20px rgba(0,0,0,0.1);">L</div>
+            <div>
+                <h1 id="u-display" style="margin:0;">Leman Abbasova</h1>
+                <p style="font-size: 18px; color: #666;">İxtisas: Kompüter Şəbəkələri (Kurs 3)</p>
+                <input type="text" id="u-name" placeholder="Ad Soyadı yenilə..." oninput="app.up()" style="margin-top:20px; padding:12px; border:1px solid #ddd; border-radius:8px; width:100%;">
+            </div>
+        </div>
+    </div>
+
+    <div id="m-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="app.closeModal()">&times;</span>
+            <h2 id="m-title" style="color:var(--blue)"></h2>
+            <hr>
+            <p id="m-desc" style="line-height:1.8; color:#444;"></p>
+            <div style="background:#f9f9f9; padding:15px; border-radius:10px; margin-top:15px;">
+                <p><b>Gələcək Karyera:</b> <span id="m-job"></span></p>
+                <p><b>Keçid Balı (2025):</b> <span id="m-score"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>BDRNK © 2026 - Bütün hüquqlar qorunur. Müəlliflik hüququ BDRNK rəhbərliyinə məxsusdur.</p>
+        <p style="font-weight: bold; color: var(--blue);">Hazırlayan: LJ (Developer Team)</p>
+    </footer>
+
+    <script>
+        const app = {
+            login: () => {
+                const f = document.getElementById('l-fin').value;
+                const p = document.getElementById('l-pass').value;
+                if(f === "12345" && p === "12345") {
+                    document.getElementById('login-screen').style.display = 'none';
+                    document.getElementById('navbar').style.display = 'flex';
+                    app.init();
+                } else { alert("Məlumatlar yanlışdır! (FİN: 12345 / Şifrə: 12345)"); }
+            },
+            go: (id) => {
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                document.getElementById(id).classList.add('active');
+                window.scrollTo(0,0);
+            },
+            init: () => {
+                // İxtisas Verilənləri
+                const data = [
+                    {t:"Kompüter Şəbəkələri", d:"Şəbəkə inzibatçılığı, serverlərin qurulması və kiber təhlükəsizlik əsasları öyrədilir.", j:"Şəbəkə Mühəndisi, Sistem Admini", s:"180+"},
+                    {t:"Proqram Təminatı", d:"Frontend, Backend və Mobil proqramlaşdırma dilləri (Python, JS, C#) tədris olunur.", j:"Veb Developer, App Developer", s:"210+"},
+                    {t:"Nəqliyyat Logistikası", d:"Yükdaşımaların beynəlxalq idarəetməsi, anbar logistikası və gömrük qaydaları.", j:"Logistika Meneceri, Broker", s:"150+"},
+                    {t:"Mühasibat Uçotu", d:"Maliyyə hesabatlarının hazırlanması, vergi qanunvericiliyi və 1C proqramı.", j:"Mühasib, Auditor", s:"165+"},
+                    {t:"Rabitə Sistemləri", d:"Telekommunikasiya, peyk və optik rabitə xətlərinin çəkilməsi və idarə olunması.", j:"Rabitə Texniki, IT Support", s:"140+"},
+                    {t:"Bank İşi", d:"Bank əməliyyatları, müştəri xidmətləri, kreditləşmə və risklərin idarə olunması.", j:"Bank Operatoru, Kassir", s:"175+"}
+                ];
+                
+                document.getElementById('major-grid').innerHTML = data.map((x, i) => `
+                    <div class="major-card" onclick="app.openModal(${i})">
+                        <h3>${x.t}</h3>
+                        <p style="color:var(--accent); font-weight:bold;">Ətraflı Bax →</p>
+                    </div>
+                `).join('');
+                app.majors = data;
+
+                // PDF Siyahısı
+                const pdfs = ["Kompüterin Quruluşu", "Veb Dizayn (HTML/CSS)", "İqtisadiyyatın Əsasları", "Mülki Müdafiə", "Statistika", "Loqistika Menecmenti"];
+                document.getElementById('pdf-list').innerHTML = pdfs.map(p => `
+                    <div style="display:flex; justify-content:space-between; padding:20px; border-bottom:1px solid #eee; align-items:center;">
+                        <span>📄 ${p}.pdf</span>
+                        <a href="https://profs.info.uaic.ro/~computernetworks/files/Net_Stallings.pdf" target="_blank" style="padding:8px 20px; background:var(--accent); color:white; border-radius:5px; text-decoration:none; font-size:12px; font-weight:bold;">YÜKLƏ</a>
+                    </div>
+                `).join('');
+
+                // Təqaüd Mesajı
+                const gpa = 95.0;
+                document.getElementById('stip-msg').innerText = gpa >= 91 ? "TƏBRİKLƏR! Siz Əlaçı təqaüdünə (170 AZN) layiq görüldünüz." : "Zərbəçi təqaüdü (145 AZN).";
+            },
+            openModal: (i) => {
+                const m = app.majors[i];
+                document.getElementById('m-title').innerText = m.t;
+                document.getElementById('m-desc').innerText = m.d;
+                document.getElementById('m-job').innerText = m.j;
+                document.getElementById('m-score').innerText = m.s;
+                document.getElementById('m-modal').style.display = 'flex';
+            },
+            closeModal: () => { document.getElementById('m-modal').style.display = 'none'; },
+            up: () => {
+                const v = document.getElementById('u-name').value;
+                document.getElementById('u-display').innerText = v || "Leman Abbasova";
+                document.getElementById('av').innerText = v ? v[0].toUpperCase() : "L";
+            }
+        };
+
+        window.onclick = (e) => { if(e.target == document.getElementById('m-modal')) app.closeModal(); }
+    </script>
+</body>
+</html>
